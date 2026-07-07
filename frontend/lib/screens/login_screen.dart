@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/user.dart';
 import '../providers.dart';
 import '../widgets/loading_button.dart';
+import 'signup_screen.dart';
 
 /// Minimal login form proving the frontend ↔ backend integration:
 /// POST /api/auth/login, store tokens in secure storage, connect the socket.
@@ -104,6 +105,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ],
+                        const SizedBox(height: 8),
+                        TextButton(
+                          onPressed: _loading
+                              ? null
+                              : () => Navigator.of(context).push(
+                                    MaterialPageRoute(builder: (_) => const SignupScreen()),
+                                  ),
+                          child: const Text("Don't have an account? Sign up"),
+                        ),
                       ],
                     ),
                   ),
